@@ -1,0 +1,5 @@
+var n=document.getElementById('nav');function sc(){n.classList.toggle('s',scrollY>40)}sc();addEventListener('scroll',sc,{passive:true});
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(!x.isIntersecting)return;var el=x.target,t=+el.dataset.n,s=performance.now();(function f(now){var p=Math.min((now-s)/1200,1);el.textContent=Math.round(t*p).toLocaleString('en');if(p<1)requestAnimationFrame(f)})(s);io.unobserve(el)})});
+document.querySelectorAll('[data-n]').forEach(function(e){io.observe(e)});
+document.getElementById('bf').onsubmit=function(e){e.preventDefault();var w=+document.getElementById('w').value,h=document.getElementById('h').value/100,b=w/(h*h),t=b<18.5?'نحافة: ننصح ببرنامج بناء العضلات':b<25?'وزن مثالي: ننصح بـ HIIT ولياقة':b<30?'وزن زائد: ننصح بتنشيف وخسارة وزن':'سمنة: ننصح بخطة تنشيف مع متابعة المدرب';document.getElementById('res').textContent='BMI = '+b.toFixed(1)+' — '+t};
+document.getElementById('jf').onsubmit=function(e){e.preventDefault();document.getElementById('ok').textContent='تم تسجيل طلبك للعرض التجريبي. هنتواصل معاك قريباً.';e.target.reset()};
